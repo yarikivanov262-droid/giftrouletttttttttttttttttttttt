@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>GIFT Roulette</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Загрузка...</div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="error-screen" class="error-screen hidden">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <div class="error-text">Вы входите не через Telegram</div>
+            <div class="error-subtext">Пожалуйста, откройте приложение через Telegram</div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="currency-display">
+                    <span class="currency-icon">💎</span>
+                    <span id="balance">0.00</span>
+                    <button class="add-currency-btn" id="add-currency-btn">+</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Cases Page -->
+            <div id="cases-page" class="page active">
+                <div class="page-header">
+                    <h2>Кейсы</h2>
+                    <div class="sort-dropdown">
+                        <button class="sort-btn" id="sort-btn">
+                            <span id="sort-text">Все кейсы</span>
+                            <span class="sort-arrows">▲▼</span>
+                        </button>
+                        <div class="sort-menu hidden" id="sort-menu">
+                            <div class="sort-option" data-sort="all">Все кейсы</div>
+                            <div class="sort-option" data-sort="limited">Лимитированные</div>
+                            <div class="sort-option" data-sort="rare">Редкие</div>
+                            <div class="sort-option" data-sort="free">Бесплатные</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cases-grid" id="cases-grid">
+                    <!-- Cases will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profile-avatar">RD</div>
+                    <div class="profile-info">
+                        <div class="profile-username" id="profile-username">Reytzov #dark</div>
+                        <div class="profile-id" id="profile-id">ID: 123456789</div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="action-btn primary" id="top-up-btn">
+                        <span>Пополнить</span>
+                        <span class="btn-icon">🎁</span>
+                    </button>
+                    <button class="action-btn secondary" id="top-up-stars-btn">
+                        <span>Пополнить</span>
+                        <span class="btn-icon">▼</span>
+                    </button>
+                </div>
+                <div class="promo-section">
+                    <input type="text" class="promo-input" id="promo-input" placeholder="Введите промокод">
+                    <button class="promo-btn" id="promo-btn">Активировать</button>
+                </div>
+                <div class="inventory-section">
+                    <div class="inventory-header">
+                        <h3>Инвентарь (<span id="inventory-count">0</span>)</h3>
+                        <button class="sell-all-btn" id="sell-all-btn">Продать все</button>
+                    </div>
+                    <div class="inventory-grid" id="inventory-grid">
+                        <!-- Inventory items will be loaded here -->
+                    </div>
+                </div>
+                <div class="referral-section">
+                    <div class="referral-text">Зарабатывайте 10% от депозитов ваших друзей</div>
+                    <button class="referral-terms-btn" id="referral-terms-btn">Условия</button>
+                    <div class="referral-actions">
+                        <button class="referral-invite-btn" id="referral-invite-btn">Пригласить</button>
+                        <button class="referral-copy-btn" id="referral-copy-btn">📋</button>
+                    </div>
+                    <div class="referral-stats">
+                        <div>Баланс: <span id="referral-balance">0.00</span> 💎</div>
+                        <div>Рефералов: <span id="referral-count">0</span></div>
+                    </div>
+                    <button class="withdraw-btn" id="withdraw-btn">Вывод</button>
+                </div>
+            </div>
+
+            <!-- Rating Page -->
+            <div id="rating-page" class="page">
+                <div class="rating-header">
+                    <h2>Рейтинг</h2>
+                    <div class="rating-tabs">
+                        <button class="rating-tab active" data-period="week">7 дней</button>
+                        <button class="rating-tab" data-period="all">Общий</button>
+                    </div>
+                </div>
+                <div class="user-rating">
+                    <div class="user-rating-avatar" id="user-rating-avatar">RD</div>
+                    <div class="user-rating-info">
+                        <div class="user-rating-name" id="user-rating-name">Reytzov #dark</div>
+                        <div class="user-rating-stars" id="user-rating-stars">0 звёзд заработано</div>
+                    </div>
+                    <div class="user-rating-position">
+                        <span class="star-icon">⭐</span>
+                        <span id="user-position">-</span>
+                    </div>
+                </div>
+                <div class="top-ranks" id="top-ranks">
+                    <!-- Top 5 visual ranks -->
+                </div>
+                <div class="rating-list" id="rating-list">
+                    <!-- Rating list will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Tasks Page -->
+            <div id="tasks-page" class="page">
+                <div class="tasks-header">
+                    <h2>Задания</h2>
+                </div>
+                <div class="tasks-list" id="tasks-list">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="cases">
+                <span class="nav-icon">🎁</span>
+                <span class="nav-label">Кейсы</span>
+            </button>
+            <button class="nav-btn" data-page="profile">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Профиль</span>
+            </button>
+            <button class="nav-btn" data-page="rating">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Рейтинг</span>
+            </button>
+            <button class="nav-btn" data-page="tasks">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Задания</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Case Opening Modal -->
+    <div id="case-modal" class="modal hidden">
+        <div class="modal-content case-modal-content">
+            <button class="modal-close" id="case-modal-close">×</button>
+            <div class="case-opening-header">
+                <h3 id="case-name">Кейс</h3>
+                <div class="case-price" id="case-price">0.1 💎</div>
+            </div>
+            <div class="case-opening-options">
+                <div class="demo-option">
+                    <button class="demo-btn" id="demo-btn">Демо прокрут</button>
+                </div>
+                <div class="open-count-selector">
+                    <span>Открыть:</span>
+                    <select id="open-count">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+            </div>
+            <div class="roulette-container" id="roulette-container">
+                <!-- Roulette will be rendered here -->
+            </div>
+            <div class="case-prizes-preview" id="case-prizes-preview">
+                <!-- Prizes preview -->
+            </div>
+            <button class="open-case-btn" id="open-case-btn">Открыть</button>
+        </div>
+    </div>
+
+    <!-- Prize Received Modal -->
+    <div id="prize-modal" class="modal hidden">
+        <div class="modal-content prize-modal-content">
+            <div class="prize-confetti"></div>
+            <h2 class="prize-title">Поздравляем!</h2>
+            <div class="prize-item" id="prize-item">
+                <!-- Prize item will be shown here -->
+            </div>
+            <div class="prize-reward" id="prize-reward">
+                <!-- Reward info -->
+            </div>
+            <button class="prize-ok-btn" id="prize-ok-btn">Ок</button>
+        </div>
+    </div>
+
+    <!-- Top-up Modal -->
+    <div id="topup-modal" class="modal hidden">
+        <div class="modal-content topup-modal-content">
+            <button class="modal-close" id="topup-modal-close">×</button>
+            <h2>Пополнение баланса</h2>
+            <div class="topup-tabs">
+                <button class="topup-tab active" data-method="stars">
+                    <span>⭐</span> Звёзды
+                </button>
+                <button class="topup-tab" data-method="other">
+                    <span>💎</span> Другое
+                </button>
+            </div>
+            <div class="topup-amount">
+                <label>Введите сумму</label>
+                <input type="number" id="topup-amount-input" value="500" min="1">
+            </div>
+            <button class="topup-submit-btn" id="topup-submit-btn">Пополнить звёздами</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel hidden">
+        <div class="admin-login" id="admin-login">
+            <h2>Админ панель</h2>
+            <input type="text" id="admin-username" placeholder="Логин">
+            <input type="password" id="admin-password" placeholder="Пароль">
+            <button id="admin-login-btn">Войти</button>
+        </div>
+        <div class="admin-content hidden" id="admin-content">
+            <div class="admin-header">
+                <h2>Админ панель</h2>
+                <button id="admin-logout-btn">Выйти</button>
+            </div>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="stats">Статистика</button>
+                <button class="admin-tab" data-tab="cases">Кейсы</button>
+                <button class="admin-tab" data-tab="prizes">Призы</button>
+                <button class="admin-tab" data-tab="promocodes">Промокоды</button>
+                <button class="admin-tab" data-tab="tasks">Задания</button>
+                <button class="admin-tab" data-tab="withdrawals">Выводы</button>
+            </div>
+            <div class="admin-tab-content" id="admin-tab-content">
+                <!-- Admin content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dist/main.js"></script>
+</body>
+</html>
+

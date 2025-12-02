@@ -1,0 +1,29 @@
+{
+  "name": "gift-roulette",
+  "version": "1.0.0",
+  "description": "Telegram mini-app GIFT Roulette",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "serve": "npx http-server . -p 8080",
+    "serve:https": "node server.js",
+    "serve:public": "set PUBLIC_TUNNEL=true && node server-simple.js",
+    "start": "npm run build && npm run serve:https"
+  },
+  "keywords": [
+    "telegram",
+    "mini-app",
+    "roulette"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "selfsigned": "^4.0.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "cloudflared": "^0.7.1",
+    "localtunnel": "^2.0.2"
+  }
+}
